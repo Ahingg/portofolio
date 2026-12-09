@@ -1,4 +1,39 @@
 export const PROFILE = {
+    /** One line under the painted name. */
+    headline: "iOS developer and software engineer.",
+    intro: "Final-year Computer Science at BINUS, Apple Developer Academy learner, two years teaching 10+ courses as a lab assistant.",
+    /**
+     * CV downloads shown as hero buttons. Drop the PDFs into `public/cv/` and
+     * list them here; an empty list hides the buttons.
+     */
+    cv: [] as { label: string; href: string }[],
+    /** Handwritten numbers. */
+    stats: [
+        { value: "288", label: "LeetCode problems archived, about 300-day streak" },
+        { value: "10+", label: "courses taught as a lab assistant" },
+        { value: "2×", label: "Best Teaching Index award" },
+        { value: "38", label: "unit tests behind Chemzy's chemistry engine" },
+    ],
+    experience: [
+        {
+            org: "Apple Developer Academy",
+            when: "Learner, Mar to Dec 2026",
+            points: [
+                "Shipped Taggo and Chemzy to App Store Connect",
+                "Tech lead of Ataraxia, a Unity roguelite on TestFlight",
+                "Built the face detection pipeline of Pro-Potion",
+            ],
+        },
+        {
+            org: "BINUS Software Laboratory",
+            when: "Lab assistant, Jan 2024 to Jan 2026",
+            points: [
+                "Taught 10+ courses incl. Software Engineering and iOS",
+                "Two Best Teaching Index awards",
+                "Built reference apps: web, Android, Rust desktop, RabbitMQ",
+            ],
+        },
+    ],
     name: "Xaviero Yamin Loganta",
     shortName: "Xaviero",
     /** Hero thesis — dual positioning, iOS and general software engineering. */

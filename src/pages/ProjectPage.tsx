@@ -3,9 +3,8 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { PROJECTS, projectBySlug } from "../data/projects";
 import { DeviceFrame } from "../components/DeviceFrame";
 import { Reveal } from "../components/Reveal";
-import { useAccent } from "../hooks/useAccent";
 import { RichText } from "../components/RichText";
-import { Footer } from "../components/Footer";
+import { Contact } from "../components/Sections";
 
 /** Key/value row in the spec table. */
 function Spec({ term, children }: { term: string; children: React.ReactNode }) {
@@ -21,9 +20,6 @@ export default function ProjectPage() {
     const { slug } = useParams<{ slug: string }>();
     const project = slug ? projectBySlug(slug) : undefined;
 
-    // Takes over the root variable, so the console bar shifts with the page.
-    useAccent(project?.accent);
-
     if (!project) {
         return <Navigate to="/" replace />;
     }
@@ -38,7 +34,7 @@ export default function ProjectPage() {
             : "lg:grid-cols-2";
 
     return (
-        <>
+        <div className="above-ink">
             <div className="container-page py-10">
                 <Link
                     to="/#work"
@@ -61,7 +57,7 @@ export default function ProjectPage() {
                         )}
                     </div>
 
-                    <h1 className="mt-4 font-display text-[clamp(2.5rem,7vw,4.5rem)] leading-[0.95] font-semibold">
+                    <h1 className="mt-4 font-display text-[clamp(2.75rem,8vw,5.5rem)] leading-[0.95] font-black">
                         {project.name}
                     </h1>
                     <p className="prose-measure mt-5 text-lg leading-relaxed text-muted">
@@ -160,7 +156,7 @@ export default function ProjectPage() {
                                     }`}
                                 >
                                     <Reveal index={i}>
-                                        <h2 className="font-display text-lg font-semibold">
+                                        <h2 className="font-display text-xl font-bold">
                                             {highlight.title}
                                         </h2>
                                         <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-muted">
@@ -212,7 +208,7 @@ export default function ProjectPage() {
                 >
                     <span>
                         <span className="label">Next project</span>
-                        <span className="mt-2 block font-display text-3xl font-semibold transition-colors group-hover:[color:var(--accent)] sm:text-4xl">
+                        <span className="mt-2 block font-display text-3xl font-black transition-colors group-hover:[color:var(--accent)] sm:text-4xl">
                             {next.name}
                         </span>
                     </span>
@@ -224,7 +220,7 @@ export default function ProjectPage() {
                 </Link>
             </section>
 
-            <Footer />
-        </>
+            <Contact />
+        </div>
     );
 }
