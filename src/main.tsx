@@ -2,11 +2,13 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 // Self-hosted, so there is no render-blocking request to a font CDN.
-// Variable faces: one file each instead of a file per weight.
-// `full` carries the opsz/SOFT/WONK axes the display treatment uses.
-import "@fontsource-variable/fraunces/full.css";
+// Playfair Display for names and titles, Caveat for handwritten numbers,
+// Instrument Sans for reading.
+import "@fontsource/playfair-display/700.css";
+import "@fontsource/playfair-display/900.css";
+import "@fontsource/playfair-display/900-italic.css";
+import "@fontsource/caveat/700.css";
 import "@fontsource-variable/instrument-sans";
-import "@fontsource-variable/azeret-mono";
 
 import "./index.css";
 import App from "./App.tsx";
