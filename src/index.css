@@ -282,9 +282,24 @@
         outline-offset: 3px;
     }
 
-    /* ---- Things I built: rows on an arc, red paint wipes in on hover ---- */
+    /* ---- Things I built: a stacked title menu. Big serif names with
+       letters knocked out of line, stepping down a diagonal; the picked row
+       gets red paint, graphite hatching and a slanted tag. ---- */
     .work {
         padding-top: clamp(40px, 5vw, 80px);
+        overflow: hidden;
+    }
+    .work-bg {
+        position: absolute;
+        inset: -40px -10vw -40px -10vw;
+        width: calc(100% + 20vw);
+        height: calc(100% + 80px);
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.42;
+    }
+    .work .wrap {
+        z-index: 1;
     }
     .work-head {
         font-size: clamp(52px, 7.5vw, 104px);
@@ -294,24 +309,23 @@
         margin-bottom: clamp(28px, 4vw, 48px);
     }
     .menu {
+        position: relative;
+        z-index: 1;
         display: grid;
-        gap: 8px;
-        padding-right: clamp(0px, 9vw, 130px);
-    }
-    .menu-label {
-        margin: 28px 0 4px 20px;
+        gap: 4px;
+        padding-right: clamp(0px, 6vw, 90px);
     }
     .item {
         position: relative;
         isolation: isolate;
         display: grid;
-        grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) auto;
+        grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
         gap: 6px 28px;
         align-items: center;
-        padding: 18px 20px;
+        padding: 14px 20px;
         text-decoration: none;
         transform-origin: 0 50%;
-        max-width: 1100px;
+        max-width: 1120px;
     }
     .item.on {
         z-index: 2;
@@ -319,26 +333,73 @@
     .item canvas {
         position: absolute;
         left: -4%;
-        top: -8px;
+        top: -10px;
         width: 108%;
-        height: calc(100% + 16px);
+        height: calc(100% + 20px);
         z-index: -1;
         pointer-events: none;
+    }
+    .item canvas.paint {
         clip-path: inset(0 100% 0 0);
     }
+    .item canvas.scratch {
+        opacity: 0.55;
+    }
+    .item .nm {
+        position: relative;
+        justify-self: start;
+        transform: rotate(-3deg) skewX(-4deg);
+        transform-origin: 0 60%;
+    }
     .item h3 {
-        font-size: clamp(26px, 3vw, 40px);
+        font-size: clamp(36px, 4.8vw, 68px);
         font-weight: 900;
-        line-height: 1.1;
+        line-height: 1;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+    }
+    .item h3 .ch {
+        display: inline-block;
+        will-change: transform;
+    }
+    .item h3 .ch.it {
+        font-style: italic;
+    }
+    .item .tag {
+        position: absolute;
+        right: -14px;
+        bottom: -10px;
+        padding: 3px 10px 4px;
+        background: var(--c-ink);
+        color: var(--c-bg);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        transform: rotate(-6deg) scale(0.6);
+        opacity: 0;
+        transition:
+            transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1.3),
+            opacity 160ms ease;
+        pointer-events: none;
+        clip-path: polygon(0 8%, 100% 0, 97% 100%, 2% 92%);
+    }
+    .item.on .tag {
+        opacity: 1;
+        transform: rotate(-6deg) scale(1);
     }
     .item .what {
         color: var(--c-mute);
+        font-size: 15px;
+        line-height: 1.45;
     }
     .item .meta {
-        font-size: 14px;
-        color: var(--c-mute);
-        white-space: nowrap;
-        text-align: right;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--c-sink);
+        margin-top: 4px;
     }
     .item.on h3,
     .item.on .what,
@@ -634,9 +695,10 @@
         .item {
             grid-template-columns: 1fr;
         }
-        .item .meta {
-            text-align: left;
-            white-space: normal;
+        .item .tag {
+            right: auto;
+            left: 60%;
         }
+
     }
 }

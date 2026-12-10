@@ -13,6 +13,7 @@ import type { Project } from "./types";
 export const PROJECTS: Project[] = [
     {
         slug: "chemzy",
+        menuTag: "Build a molecule",
         accent: "#4ED8C8",
         name: "Chemzy",
         tagline:
@@ -117,6 +118,7 @@ export const PROJECTS: Project[] = [
     },
     {
         slug: "taggo",
+        menuTag: "Find what was lost",
         accent: "#5AA0FF",
         name: "Taggo",
         tagline:
@@ -229,6 +231,7 @@ export const PROJECTS: Project[] = [
     },
     {
         slug: "macnpaint",
+        menuTag: "Paint on a Mac",
         accent: "#D9BA8C",
         name: "macnpaint",
         tagline:
@@ -311,6 +314,7 @@ export const PROJECTS: Project[] = [
     },
     {
         slug: "neptune",
+        menuTag: "Judge the code",
         accent: "#4ADE80",
         name: "Neptune",
         tagline:
@@ -396,6 +400,7 @@ export const PROJECTS: Project[] = [
     },
     {
         slug: "ergasia",
+        menuTag: "Hire on chain",
         accent: "#A78BFA",
         name: "Ergasia",
         tagline:
@@ -487,6 +492,7 @@ export const PROJECTS: Project[] = [
     },
     {
         slug: "starlette",
+        menuTag: "Play among stars",
         accent: "#F0B84E",
         name: "Starlette",
         tagline:

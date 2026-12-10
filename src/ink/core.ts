@@ -379,3 +379,97 @@ export function onSchemeChange(fn: () => void) {
     mq.addEventListener("change", h);
     return () => mq.removeEventListener("change", h);
 }
+
+/* ---- Title menu marks ---- */
+
+/** Scrape and hatch over a painted swash: scratched-off diagonals and a few bone graphite strokes. */
+export function hatchOver(cv: HTMLCanvasElement) {
+    const c = cv.getContext("2d")!,
+        W = cv.clientWidth,
+        H = cv.clientHeight;
+    if (!W) return;
+    c.save();
+    c.globalCompositeOperation = "destination-out";
+    c.strokeStyle = "#000";
+    c.lineCap = "round";
+    const x0 = W * (0.55 + rnd() * 0.2);
+    for (let i = 0; i < 22; i++) {
+        const x = x0 + i * 7 + (rnd() - 0.5) * 4;
+        c.globalAlpha = 0.25 + rnd() * 0.35;
+        c.lineWidth = 0.8 + rnd() * 1.4;
+        c.beginPath();
+        c.moveTo(x, H * (0.15 + rnd() * 0.1));
+        c.lineTo(x - H * 0.35, H * (0.85 - rnd() * 0.1));
+        c.stroke();
+    }
+    c.restore();
+    for (let k = 0; k < 2; k++) {
+        let prev: Pt = { x: W * (0.02 + rnd() * 0.05), y: H * (0.25 + rnd() * 0.5) };
+        for (let i = 0; i < 14; i++) {
+            const p = { x: prev.x + W * (0.01 + rnd() * 0.025), y: H * (0.2 + rnd() * 0.6) };
+            graphiteSeg(c, prev, p, 2.6, C.ink, 0.45);
+            prev = p;
+        }
+    }
+}
+
+/** Always-visible ink under a menu row: a scribbled underline, hatch ticks and a thorn. */
+export function rowScratch(cv: HTMLCanvasElement, nameW: number) {
+    const [c, W, H] = fit(cv);
+    if (!W) return;
+    const y = H * 0.78,
+        x0 = W * 0.04,
+        x1 = x0 + Math.min(W * 0.6, nameW * (0.8 + rnd() * 0.3));
+    let prev: Pt = { x: x0, y: y + (rnd() - 0.5) * 4 };
+    for (let x = x0; x < x1; x += 10 + rnd() * 14) {
+        const p = { x, y: y + (rnd() - 0.5) * 6 - (x - x0) * 0.04 };
+        graphiteSeg(c, prev, p, 2.4, C.sink, 0.55);
+        prev = p;
+    }
+    if (rnd() < 0.7) {
+        const hx = x1 + 6 + rnd() * 20;
+        for (let i = 0; i < 6 + rnd() * 6; i++) {
+            const x = hx + i * 5;
+            graphiteSeg(c, { x, y: H * 0.3 }, { x: x + 9, y: H * 0.62 }, 2, C.sink, 0.5);
+        }
+    }
+    if (rnd() < 0.5) {
+        const tx = x0 + rnd() * (x1 - x0);
+        graphiteSeg(c, { x: tx, y }, { x: tx + 4, y: y + 12 }, 2.2, C.sred, 0.7);
+        graphiteSeg(c, { x: tx + 4, y: y + 12 }, { x: tx - 2, y: y + 6 }, 2, C.sred, 0.7);
+    }
+}
+
+/** Behind the menu: one big dry-brush slash on a diagonal, with thorny graphite vines riding it. */
+export function menuBackdrop(cv: HTMLCanvasElement) {
+    const [c, W, H] = fit(cv);
+    if (!W) return;
+    const pts = trace(
+        [
+            { x: W * 1.02, y: H * 0.12 },
+            { x: W * 0.55, y: H * 0.5 },
+            { x: W * 0.08, y: H * 0.98 },
+        ],
+        8,
+    );
+    paintRun(c, pts, 1, pts.length, bristles(70, 1.3), Math.min(W, H) * 0.32, C.sred, pts.length);
+    grain(c, W, H, 30, 0.7);
+    for (let v = 0; v < 3; v++) {
+        let prev: Pt | null = null;
+        const off = (v - 1) * Math.min(W, H) * 0.12;
+        for (let i = 0; i < pts.length; i += 3) {
+            const p = { x: pts[i].x + off + Math.sin(i * 0.11 + v) * 18, y: pts[i].y + off * 0.4 + Math.cos(i * 0.09 + v) * 14 };
+            if (prev) graphiteSeg(c, prev, p, 2.4, C.ink, 0.35);
+            if (prev && rnd() < 0.08) {
+                const a = Math.atan2(p.y - prev.y, p.x - prev.x) + (rnd() < 0.5 ? 1 : -1) * (0.9 + rnd() * 0.4);
+                graphiteSeg(c, p, { x: p.x + Math.cos(a) * 11, y: p.y + Math.sin(a) * 11 }, 2, C.ink, 0.45);
+            }
+            prev = p;
+        }
+    }
+    for (let b = 0; b < 3; b++) {
+        const bx = W * (0.1 + rnd() * 0.8),
+            by = H * (0.1 + rnd() * 0.8);
+        for (let i = 0; i < 14; i++) graphiteSeg(c, { x: bx + i * 5, y: by }, { x: bx + i * 5 + 16, y: by + 40 }, 2, C.sink, 0.35);
+    }
+}
