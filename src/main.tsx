@@ -12,6 +12,9 @@ import "@fontsource-variable/instrument-sans";
 
 import "./index.css";
 import App from "./App.tsx";
+import { applyStoredAccent } from "./ink/accent";
+
+applyStoredAccent();
 
 createRoot(document.getElementById("root")!).render(
     <StrictMode>

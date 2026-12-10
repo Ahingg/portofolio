@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPetals, createPointerInk } from "../ink/background";
 import { getBrush, setBrush, subscribeBrush, type Brush } from "../ink/brush";
 import { onSchemeChange } from "../ink/core";
+import { getAccent, setAccent, type Accent } from "../ink/accent";
 
 const TOOLS: { id: Brush; label: string; path: React.ReactNode }[] = [
     {
@@ -59,6 +60,7 @@ export function InkLayers() {
     const clearRef = useRef<() => void>(() => {});
     const [brush, setLocal] = useState<Brush>(getBrush());
 
+    const [accent, setAcc] = useState<Accent>(getAccent());
     useEffect(() => subscribeBrush(setLocal), []);
 
     useEffect(() => {
@@ -91,6 +93,23 @@ export function InkLayers() {
                         }}
                     >
                         <svg viewBox="0 0 24 24">{t.path}</svg>
+                    </button>
+                ))}
+                <span className="ink-tools-sep" aria-hidden="true" />
+                {(["red", "blue"] as const).map((a) => (
+                    <button
+                        key={a}
+                        type="button"
+                        className={`swatch ${a}`}
+                        aria-pressed={accent === a}
+                        aria-label={a === "red" ? "Red ink" : "Blue ink"}
+                        title={a === "red" ? "Red ink" : "Blue ink"}
+                        onClick={() => {
+                            setAccent(a);
+                            setAcc(a);
+                        }}
+                    >
+                        <span />
                     </button>
                 ))}
             </div>

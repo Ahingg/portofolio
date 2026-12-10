@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import { Letters } from "./Letters";
 import type { Project } from "../data/types";
 import {
     C,
@@ -11,48 +12,9 @@ import {
     readColors,
     reducedMotion,
     rowScratch,
+    scatterLetters,
     swash,
 } from "../ink/core";
-
-/** Stable pseudo-random numbers per project, so letters sit the same way on every render. */
-function hashRand(key: string) {
-    let h = 2166136261;
-    for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619);
-    return () => {
-        h = Math.imul(h ^ (h >>> 15), 2246822507);
-        h = Math.imul(h ^ (h >>> 13), 3266489909);
-        return ((h ^= h >>> 16) >>> 0) / 4294967296;
-    };
-}
-
-/** Each letter knocked a little out of line: offset, tilt, now and then bigger, smaller or italic. */
-function Letters({ text, seed }: { text: string; seed: string }) {
-    const r = hashRand(seed);
-    return (
-        <>
-            {[...text].map((ch, i) => {
-                const y = (r() - 0.5) * 0.16,
-                    rot = (r() - 0.5) * 10,
-                    roll = r(),
-                    size = roll < 0.14 ? 1.2 : roll > 0.9 ? 0.84 : 1,
-                    italic = r() < 0.1;
-                const base = `translateY(${y.toFixed(3)}em) rotate(${rot.toFixed(1)}deg)`;
-                return ch === " " ? (
-                    <span key={i}> </span>
-                ) : (
-                    <span
-                        key={i}
-                        className={italic ? "ch it" : "ch"}
-                        data-base={base}
-                        style={{ transform: base, fontSize: size !== 1 ? `${size}em` : undefined }}
-                    >
-                        {ch}
-                    </span>
-                );
-            })}
-        </>
-    );
-}
 
 /**
  * "Things I built" as a stacked title menu: big names with letters out of
@@ -100,24 +62,8 @@ export function WorkMenu({ projects }: { projects: Project[] }) {
             if (moving) requestAnimationFrame(tick);
             else animating = false;
         };
-        const scatter = (el: HTMLElement) => {
-            if (reduce) return;
-            el.querySelectorAll<HTMLElement>(".ch").forEach((ch, i) => {
-                const base = ch.dataset.base ?? "";
-                const dx = (Math.random() - 0.5) * 80,
-                    dy = (Math.random() - 0.5) * 60,
-                    r = (Math.random() - 0.5) * 70;
-                ch.animate(
-                    [
-                        { transform: `translate(${dx}px, ${dy}px) rotate(${r}deg)`, opacity: 0.15 },
-                        { transform: base, opacity: 1 },
-                    ],
-                    { duration: 460, delay: i * 22, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "backwards" },
-                );
-            });
-        };
         const setHover = (i: number, v: number) => {
-            if (v && !hov[i].t) scatter(items[i]);
+            if (v && !hov[i].t) scatterLetters(items[i]);
             hov[i].t = v;
             if (!animating) {
                 animating = true;

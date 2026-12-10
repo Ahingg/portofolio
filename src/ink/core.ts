@@ -250,7 +250,7 @@ export function flowerSegs(
             w = R * (0.36 + rnd() * 0.1);
         const pts = petalPts(cx, cy, a, L, w);
         if (pts.some((p) => !ok(p))) continue;
-        line(pts, 2.3, 0.55);
+        line(pts, 2.8, 0.75);
         if (rnd() < 0.8) line(petalPts(cx, cy, a + (rnd() - 0.5) * 0.08, L * (0.96 + rnd() * 0.06), w * 0.95), 1.6, 0.25);
         const v: Pt[] = [];
         for (let t = 0.1; t <= 0.7; t += 0.1) v.push({ x: cx + Math.cos(a) * L * t, y: cy + Math.sin(a) * L * t });
@@ -369,7 +369,7 @@ export function flames(cv: HTMLCanvasElement) {
     }
 }
 
-/** Re-render hand-drawn marks when the colour scheme flips. */
+/** Re-render hand-drawn marks when the colour scheme or the accent changes. */
 export function onSchemeChange(fn: () => void) {
     const mq = matchMedia("(prefers-color-scheme: dark)");
     const h = () => {
@@ -377,7 +377,11 @@ export function onSchemeChange(fn: () => void) {
         fn();
     };
     mq.addEventListener("change", h);
-    return () => mq.removeEventListener("change", h);
+    addEventListener("ink-accent", h);
+    return () => {
+        mq.removeEventListener("change", h);
+        removeEventListener("ink-accent", h);
+    };
 }
 
 /* ---- Title menu marks ---- */
@@ -472,4 +476,42 @@ export function menuBackdrop(cv: HTMLCanvasElement) {
             by = H * (0.1 + rnd() * 0.8);
         for (let i = 0; i < 14; i++) graphiteSeg(c, { x: bx + i * 5, y: by }, { x: bx + i * 5 + 16, y: by + 40 }, 2, C.sink, 0.35);
     }
+}
+
+/** Letters of a title fly apart and settle back into their knocked-out places. */
+export function scatterLetters(el: HTMLElement) {
+    if (reducedMotion()) return;
+    el.querySelectorAll<HTMLElement>(".ch").forEach((ch, i) => {
+        const base = ch.dataset.base ?? "";
+        const dx = (Math.random() - 0.5) * 80,
+            dy = (Math.random() - 0.5) * 60,
+            r = (Math.random() - 0.5) * 70;
+        ch.animate(
+            [
+                { transform: `translate(${dx}px, ${dy}px) rotate(${r}deg)`, opacity: 0.15 },
+                { transform: base, opacity: 1 },
+            ],
+            { duration: 460, delay: i * 22, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "backwards" },
+        );
+    });
+}
+
+/** A pencil rule: a long wavering graphite line with a double stroke, a red nick and hatch ticks at one end. */
+export function inkRule(cv: HTMLCanvasElement) {
+    const [c, W, H] = fit(cv);
+    if (!W) return;
+    readColors();
+    const y = H / 2;
+    for (let pass = 0; pass < 2; pass++) {
+        let prev: Pt = { x: 0, y: y + pass * 3 };
+        for (let x = 12; x <= W * (pass ? 0.7 : 1); x += 12) {
+            const p = { x, y: y + pass * 3 + Math.sin(x * 0.012 + pass) * 2.5 + (rnd() - 0.5) * 2 };
+            graphiteSeg(c, prev, p, pass ? 1.8 : 2.6, C.ink, pass ? 0.35 : 0.6);
+            prev = p;
+        }
+    }
+    const hx = W * (0.75 + rnd() * 0.15);
+    for (let i = 0; i < 9; i++) graphiteSeg(c, { x: hx + i * 5, y: y - 6 }, { x: hx + i * 5 + 7, y: y + 6 }, 1.8, C.ink, 0.5);
+    const nx = W * (0.1 + rnd() * 0.5);
+    graphiteSeg(c, { x: nx, y: y - 5 }, { x: nx + 4, y: y + 8 }, 2.6, C.sred, 0.85);
 }
