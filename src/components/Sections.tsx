@@ -1,8 +1,9 @@
 import { useEffect, useRef } from "react";
 import { Github, Instagram, Linkedin, Mail } from "lucide-react";
 import { PROFILE } from "../data/profile";
-import { MarginSketch } from "./InkScenes";
-import { flames, onSchemeChange, readColors, zigzag } from "../ink/core";
+import { MarginSketch, RisingScene } from "./InkScenes";
+import { Letters } from "./Letters";
+import { flames, inkRule, onSchemeChange, readColors, scatterLetters, zigzag } from "../ink/core";
 
 /** Redraws a canvas painter on mount, on resize and when the scheme flips. */
 function usePainted(paint: (root: HTMLElement) => void) {
@@ -30,46 +31,62 @@ function usePainted(paint: (root: HTMLElement) => void) {
     return ref;
 }
 
-const paintStats = (el: HTMLElement) => el.querySelectorAll<HTMLCanvasElement>(".stat canvas").forEach(zigzag);
-const paintFlames = (el: HTMLElement) => flames(el.querySelector<HTMLCanvasElement>("canvas.bg")!);
+const paintRecord = (el: HTMLElement) => {
+    el.querySelectorAll<HTMLCanvasElement>(".num canvas").forEach(zigzag);
+    el.querySelectorAll<HTMLCanvasElement>("canvas.rule").forEach(inkRule);
+    flames(el.querySelector<HTMLCanvasElement>("canvas.bg")!);
+};
 
-export function Stats() {
-    const ref = usePainted(paintStats);
+/**
+ * Where I've been: the lab, the Academy and LeetCode, each drawn like the work
+ * menu (big names with letters out of line, a slanted tag) with its numbers
+ * handwritten over red scribbles. A pencil rule separates the rows, and
+ * droplets rise from the red band below.
+ */
+export function Record() {
+    const ref = usePainted(paintRecord);
+    useEffect(() => {
+        const el = ref.current!;
+        const rows = [...el.querySelectorAll<HTMLElement>(".rec")];
+        const offs = rows.map((row) => {
+            const on = () => scatterLetters(row);
+            row.addEventListener("pointerenter", on);
+            return () => row.removeEventListener("pointerenter", on);
+        });
+        return () => offs.forEach((f) => f());
+    }, [ref]);
     return (
-        <section className="band above-ink" aria-label="Numbers" ref={ref}>
-            <MarginSketch side="right" start={1} />
-            <div className="wrap stats">
-                {PROFILE.stats.map((s) => (
-                    <div className="stat" key={s.label}>
-                        <canvas aria-hidden="true" />
-                        <b>{s.value}</b>
-                        <span>{s.label}</span>
-                    </div>
-                ))}
-            </div>
-        </section>
-    );
-}
-
-export function Experience() {
-    const ref = usePainted(paintFlames);
-    return (
-        <section className="band exp-band above-ink" id="experience" ref={ref}>
+        <section className="band rec-band above-ink" id="experience" ref={ref}>
             <canvas className="bg" aria-hidden="true" />
+            <RisingScene />
             <MarginSketch side="left" start={2} />
-            <h2 className="sr-only-name">Experience</h2>
-            <div className="wrap exp">
-                {PROFILE.experience.map((job) => (
-                    <div className="job" key={job.org}>
-                        <h3>{job.org}</h3>
-                        <span className="when">{job.when}</span>
-                        <ul>
-                            {job.points.map((p) => (
-                                <li key={p}>{p}</li>
-                            ))}
-                        </ul>
-                    </div>
-                ))}
+            <div className="wrap">
+                <h2 className="work-head">Where I&rsquo;ve been</h2>
+                <div className="recs">
+                    {PROFILE.record.map((r, i) => (
+                        <article className="rec" key={r.org} style={{ marginLeft: `calc(${i} * min(56px, 3.5vw))` }}>
+                            <div className="rec-name">
+                                <h3 aria-label={r.org}>
+                                    <span aria-hidden="true">
+                                        <Letters text={r.org} seed={r.org} />
+                                    </span>
+                                </h3>
+                                <span className="tag">{r.tag}</span>
+                                <p className="rec-note">{r.note}</p>
+                            </div>
+                            <ul className="nums">
+                                {r.numbers.map((n) => (
+                                    <li className="num" key={n.label}>
+                                        <canvas aria-hidden="true" />
+                                        <b>{n.value}</b>
+                                        <span>{n.label}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                            <canvas className="rule" aria-hidden="true" />
+                        </article>
+                    ))}
+                </div>
             </div>
         </section>
     );

@@ -137,14 +137,15 @@ export function createNameInk(box: HTMLElement, nc: HTMLCanvasElement, linesFor:
                 y = rnd() * H;
             if (!near(x, y, fs * 0.18)) free.push({ x, y });
         }
-        free.sort((a, b) => b.x / W - b.y / H - (a.x / W - a.y / H));
+        /* Spread the bundles around the name instead of piling them in one corner. */
+        free.sort((a, b) => a.x - b.x);
 
         /* A bundle of graphite hairs that steer around letters and turn back
            from the frame instead of running off it. */
         const bundle = (s0: Pt, out: Seg[], scale = 1) => {
             const a0 = rnd() * 6.283,
-                hairs = 5 + Math.floor(rnd() * 6),
-                len = (140 + rnd() * 220) * scale,
+                hairs = 2 + Math.floor(rnd() * 3),
+                len = (90 + rnd() * 150) * scale,
                 curl = (rnd() - 0.5) * 0.08;
             for (let h = 0; h < hairs; h++) {
                 let inZone = 0,
@@ -154,7 +155,7 @@ export function createNameInk(box: HTMLElement, nc: HTMLCanvasElement, linesFor:
                     prev = { x, y },
                     bend = curl + (rnd() - 0.5) * 0.03;
                 const sz = 2 + rnd() * 2.6,
-                    al = 0.35 + rnd() * 0.4;
+                    al = 0.25 + rnd() * 0.3;
                 for (let k = 0; k < len; k++) {
                     a += bend + Math.sin(k * 0.07 + h) * 0.05 + (rnd() - 0.5) * 0.25;
                     if (rnd() < 0.01) bend = -bend;
@@ -197,9 +198,9 @@ export function createNameInk(box: HTMLElement, nc: HTMLCanvasElement, linesFor:
             spots.push({ x, y });
             flowerSegs(deco, x, y, R, near, edge, mg);
         }
-        const bundles = Math.min(6, free.length);
+        const bundles = Math.min(5, free.length);
         for (let b = 0; b < bundles; b++) bundle(free[Math.floor((b * free.length) / bundles)], deco);
-        for (let i = 0; i < 26; i++) {
+        for (let i = 0; i < 0; i++) {
             const x = W * 0.72 + i * W * 0.008,
                 y = pad * 0.25 + rnd() * 8,
                 l = fs * 0.35 + rnd() * 14;
@@ -316,27 +317,24 @@ export function createNameInk(box: HTMLElement, nc: HTMLCanvasElement, linesFor:
             }
         };
         if (reduce) {
-            step(1e9, 1e9, 1e9);
-            pA = 0.12;
+            step(0, 0, 1e9);
+            pA = 0;
             tA = 1;
             compose();
             return;
         }
-        pA = 0.85;
+        /* No paint splash any more: the strands sketch in first, and the name
+           inks in through them, so the sea behind stays the loud part. */
+        pA = 0;
         tA = 0;
         const t0 = performance.now();
         const f = (now: number) => {
             if (my !== job || dead) return;
             const t = now - t0;
-            step(
-                1 + interpolate(t, [0, 1000], [0, 1]) * pl.A.length,
-                1 + interpolate(t, [700, 1700], [0, 1]) * pl.B.length,
-                interpolate(t, [3200, 7200], [0, 1]) * pl.deco.length,
-            );
-            pA = interpolate(t, [2100, 3500], [0.85, 0.12], ease);
-            tA = interpolate(t, [2100, 3500], [0, 1], ease);
+            step(0, 0, interpolate(t, [0, 2600], [0, 1]) * pl.deco.length);
+            tA = interpolate(t, [500, 2400], [0, 1], ease);
             compose();
-            if (t < 7400) requestAnimationFrame(f);
+            if (t < 2800) requestAnimationFrame(f);
             else startIdle(pl, my);
         };
         requestAnimationFrame(f);

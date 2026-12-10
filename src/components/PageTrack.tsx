@@ -74,11 +74,13 @@ export function PageTrack({ sections }: { sections: string[] }) {
         });
         ro.observe(document.body);
         addEventListener("scroll", update, { passive: true });
+        addEventListener("ink-accent", build);
         build();
         return () => {
             ro.disconnect();
             clearTimeout(timer);
             removeEventListener("scroll", update);
+            removeEventListener("ink-accent", build);
         };
     }, [sections]);
 

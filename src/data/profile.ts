@@ -7,30 +7,39 @@ export const PROFILE = {
      * list them here; an empty list hides the buttons.
      */
     cv: [] as { label: string; href: string }[],
-    /** Handwritten numbers. */
-    stats: [
-        { value: "288", label: "LeetCode problems archived, about 300-day streak" },
-        { value: "10+", label: "courses taught as a lab assistant" },
-        { value: "2×", label: "Best Teaching Index award" },
-        { value: "38", label: "unit tests behind Chemzy's chemistry engine" },
-    ],
-    experience: [
+    /**
+     * "Where I've been": each place with its numbers, drawn like the work menu.
+     * Numbers are handwritten over red scribbles.
+     */
+    record: [
         {
-            org: "Apple Developer Academy",
-            when: "Learner, Mar to Dec 2026",
-            points: [
-                "Shipped Taggo and Chemzy to App Store Connect",
-                "Tech lead of Ataraxia, a Unity roguelite on TestFlight",
-                "Built the face detection pipeline of Pro-Potion",
+            org: "BINUS Software Laboratory",
+            tag: "Lab assistant · 2024 to 2026",
+            note: "Taught Software Engineering, iOS and more; built the reference apps for web, Android, Rust desktop and RabbitMQ.",
+            numbers: [
+                { value: "10+", label: "courses taught" },
+                { value: "30+", label: "courses qualified to teach" },
+                { value: "2×", label: "Best Teaching Index" },
             ],
         },
         {
-            org: "BINUS Software Laboratory",
-            when: "Lab assistant, Jan 2024 to Jan 2026",
-            points: [
-                "Taught 10+ courses incl. Software Engineering and iOS",
-                "Two Best Teaching Index awards",
-                "Built reference apps: web, Android, Rust desktop, RabbitMQ",
+            org: "Apple Developer Academy",
+            tag: "Learner · Mar to Dec 2026",
+            note: "Taggo and Chemzy shipped to App Store Connect; tech lead of Ataraxia, a Unity roguelite on TestFlight.",
+            numbers: [
+                { value: "5", label: "team projects" },
+                { value: "2", label: "apps on App Store Connect" },
+                { value: "Lead", label: "tech lead on most teams" },
+            ],
+        },
+        {
+            org: "LeetCode",
+            tag: "Every single day",
+            note: "79 easy, 148 medium, 61 hard, all archived in a repo.",
+            numbers: [
+                { value: "288", label: "problems solved" },
+                { value: "300", label: "day streak" },
+                { value: "61", label: "hard ones" },
             ],
         },
     ],

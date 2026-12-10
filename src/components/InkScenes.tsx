@@ -2,6 +2,26 @@ import { useEffect, useRef } from "react";
 import { createSea } from "../ink/sea";
 import { createMarginSketch } from "../ink/doodles";
 import { onSchemeChange } from "../ink/core";
+import { runFlipbook, type Scene } from "../ink/flipbook";
+import { gardenScene, risingScene } from "../ink/garden";
+
+function Flipbook({ make, className }: { make: () => Scene; className: string }) {
+    const ref = useRef<HTMLCanvasElement>(null);
+    useEffect(() => {
+        const fb = runFlipbook(ref.current!, make());
+        const off = onSchemeChange(fb.redraw);
+        return () => {
+            off();
+            fb.destroy();
+        };
+    }, [make]);
+    return <canvas ref={ref} className={className} aria-hidden="true" />;
+}
+
+/** A flower garden swaying in the wind, left of the work menu. */
+export const GardenScene = () => <Flipbook make={gardenScene} className="garden" />;
+/** Droplets rising from the red band at the bottom of the page. */
+export const RisingScene = () => <Flipbook make={risingScene} className="rising" />;
 
 /** The flipbook sea behind the hero. */
 export function SeaScene() {

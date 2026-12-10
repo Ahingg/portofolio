@@ -28,6 +28,12 @@
     --accent: var(--c-red);
 }
 
+:root[data-accent="blue"] {
+    --c-red: light-dark(#1f4f9c, #5b8fe0);
+    --c-paint: light-dark(#1f4f9c, #1e3d73);
+    --c-sred: light-dark(#1f4f9c, #26467a);
+}
+
 @theme inline {
     --color-ink: var(--c-bg);
     --color-surface: var(--c-panel);
@@ -323,6 +329,179 @@
         .margin-sketch {
             width: 110px;
             opacity: calc(0.4 * var(--fade, 1));
+        }
+    }
+
+    /* Flipbook garden, left of the work menu. */
+    .garden {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 62%;
+        width: clamp(220px, calc((100% - 1240px) / 2 + 26%), 720px);
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.85;
+        -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent), linear-gradient(0deg, #000 70%, transparent);
+        -webkit-mask-composite: source-in;
+        mask-image: linear-gradient(90deg, #000 55%, transparent), linear-gradient(0deg, #000 70%, transparent);
+        mask-composite: intersect;
+    }
+    @media (max-width: 760px) {
+        .garden {
+            height: 30%;
+            opacity: 0.45;
+        }
+    }
+
+    /* ---- Where I've been: the work-menu look, with handwritten numbers ---- */
+    .rec-band {
+        overflow: hidden;
+        padding-bottom: clamp(80px, 9vw, 140px);
+    }
+    .rec-band canvas.bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        opacity: 0.22;
+    }
+    .rising {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 75%;
+        pointer-events: none;
+        z-index: 0;
+        -webkit-mask-image: linear-gradient(0deg, #000 30%, transparent);
+        mask-image: linear-gradient(0deg, #000 30%, transparent);
+    }
+    .rec-band .wrap {
+        z-index: 1;
+    }
+    .recs {
+        display: grid;
+        gap: clamp(28px, 4vw, 56px);
+        padding-right: clamp(0px, 6vw, 90px);
+    }
+    .rec {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: 20px 40px;
+        align-items: center;
+        padding-bottom: 34px;
+    }
+    .rec-name {
+        position: relative;
+        justify-self: start;
+    }
+    .rec h3 {
+        font-size: clamp(32px, 3.8vw, 56px);
+        font-weight: 900;
+        line-height: 1.05;
+        transform: rotate(-2.5deg) skewX(-4deg);
+        transform-origin: 0 60%;
+    }
+    .rec h3 .nowrap,
+    .item h3 .nowrap {
+        white-space: nowrap;
+    }
+    .rec h3 .ch {
+        display: inline-block;
+    }
+    .rec h3 .ch.it {
+        font-style: italic;
+    }
+    .rec .tag {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 3px 10px 4px;
+        background: var(--c-ink);
+        color: var(--c-bg);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        transform: rotate(-4deg);
+        clip-path: polygon(0 8%, 100% 0, 97% 100%, 2% 92%);
+    }
+    .rec-note {
+        margin-top: 14px;
+        color: var(--c-mute);
+        font-size: 15px;
+        max-width: 46ch;
+    }
+    .nums {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .num {
+        position: relative;
+        isolation: isolate;
+        padding-top: 6px;
+    }
+    .num:nth-child(1) {
+        transform: rotate(-3deg);
+    }
+    .num:nth-child(2) {
+        transform: rotate(2.5deg) translateY(-8px);
+    }
+    .num:nth-child(3) {
+        transform: rotate(-1.5deg) translateY(10px);
+    }
+    .num canvas {
+        position: absolute;
+        left: -6%;
+        top: -8px;
+        width: 100%;
+        height: clamp(80px, 8vw, 120px);
+        z-index: -1;
+        pointer-events: none;
+        opacity: 0.8;
+    }
+    .num b {
+        display: block;
+        font-family: var(--font-hand);
+        font-weight: 700;
+        font-size: clamp(56px, 6vw, 92px);
+        line-height: 0.95;
+        color: #e9e2d7;
+        padding-left: 6%;
+    }
+    .num span {
+        display: block;
+        margin-top: 10px;
+        font-size: 14px;
+        max-width: 18ch;
+    }
+    .rec canvas.rule {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 20px;
+        pointer-events: none;
+    }
+    @media (max-width: 900px) {
+        .rec {
+            grid-template-columns: 1fr;
+            margin-left: 0 !important;
+        }
+    }
+    @media (max-width: 560px) {
+        .nums {
+            gap: 10px;
+        }
+        .num b {
+            font-size: 48px;
         }
     }
 
@@ -646,6 +825,26 @@
         stroke-width: 1.7;
         stroke-linecap: round;
         stroke-linejoin: round;
+    }
+    .ink-tools-sep {
+        height: 1px;
+        margin: 2px 6px;
+        background: var(--c-line);
+    }
+    .ink-tools button.swatch {
+        height: 40px;
+    }
+    .ink-tools .swatch span {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 1.5px solid var(--c-mute);
+    }
+    .ink-tools .swatch.red span {
+        background: light-dark(#9a1820, #c9383f);
+    }
+    .ink-tools .swatch.blue span {
+        background: light-dark(#1f4f9c, #5b8fe0);
     }
     .ink-tools button[aria-pressed="true"] {
         border-color: var(--c-red);
