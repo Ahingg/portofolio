@@ -67,4 +67,6 @@ export type Project = {
      */
     accent: string;
     featured: boolean;
+    /** Short verb phrase on the slanted tag that appears when the row is picked. */
+    menuTag?: string;
 };
