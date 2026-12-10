@@ -10,9 +10,16 @@ export function getAccent(): Accent {
     }
 }
 
+/** Points the tab icon at the brush X in the current accent colour. */
+function applyIcon(a: Accent) {
+    const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (link) link.href = a === "blue" ? "/icon-blue.svg" : "/icon.svg";
+}
+
 /** Applies the accent to the root and tells every canvas to repaint. */
 export function setAccent(a: Accent) {
     document.documentElement.dataset.accent = a;
+    applyIcon(a);
     try {
         localStorage.setItem(KEY, a);
     } catch {
@@ -23,5 +30,7 @@ export function setAccent(a: Accent) {
 
 /** Call once before the first render so there is no flash of the wrong colour. */
 export function applyStoredAccent() {
-    document.documentElement.dataset.accent = getAccent();
+    const a = getAccent();
+    document.documentElement.dataset.accent = a;
+    applyIcon(a);
 }
