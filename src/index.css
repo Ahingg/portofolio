@@ -282,6 +282,50 @@
         outline-offset: 3px;
     }
 
+    /* ---- Flipbook sea behind the hero, and margin sketches ---- */
+    .sea {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.8;
+        -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
+        mask-image: linear-gradient(180deg, #000 70%, transparent);
+    }
+    /* The hero fills the screen so the sea has open water under the name. */
+    .hero {
+        min-height: calc(100svh - var(--nav));
+        display: flex;
+        flex-direction: column;
+    }
+    .hero .wrap {
+        z-index: 1;
+        width: 100%;
+    }
+    .margin-sketch {
+        position: absolute;
+        top: 0;
+        height: 100%;
+        width: clamp(120px, 16vw, 280px);
+        pointer-events: none;
+        z-index: 0;
+        opacity: calc(0.95 * var(--fade, 1));
+    }
+    .margin-sketch.left {
+        left: 0;
+    }
+    .margin-sketch.right {
+        right: clamp(40px, 5vw, 90px);
+    }
+    @media (max-width: 760px) {
+        .margin-sketch {
+            width: 110px;
+            opacity: calc(0.4 * var(--fade, 1));
+        }
+    }
+
     /* ---- Things I built: a stacked title menu. Big serif names with
        letters knocked out of line, stepping down a diagonal; the picked row
        gets red paint, graphite hatching and a slanted tag. ---- */

@@ -82,7 +82,7 @@ export function createPointerInk(cv: HTMLCanvasElement) {
  * everything, fluttering as they turn. The pointer stirs the ones it passes.
  */
 export function createPetals(pc: HTMLCanvasElement) {
-    if (reducedMotion()) return { redraw() {}, destroy() {} };
+    const reduce = reducedMotion();
     const pctx = pc.getContext("2d")!;
     type Petal = { x: number; y: number; s: number; vy: number; vx: number; amp: number; fq: number; ph: number; rot: number; spin: number; fl: number; flv: number; sp: number };
     const petals: Petal[] = [];
@@ -170,16 +170,38 @@ export function createPetals(pc: HTMLCanvasElement) {
         wind.vx *= 0.8;
         wind.vy *= 0.8;
     }
+    /* Reduced motion: the petals lie still where they fell. */
+    const still = () => {
+        pctx.clearRect(0, 0, pw, ph);
+        for (const p of petals) {
+            pctx.save();
+            pctx.translate(p.x, p.y);
+            pctx.rotate(p.rot);
+            pctx.scale(1, 0.35 + Math.abs(Math.cos(p.fl)) * 0.65);
+            pctx.drawImage(sprites[p.sp], -p.s / 2, -p.s / 2, p.s, p.s);
+            pctx.restore();
+        }
+    };
+    const onResize = () => {
+        size();
+        if (reduce) still();
+    };
     makeSprites();
     size();
-    addEventListener("resize", size);
-    addEventListener("pointermove", onMove, { passive: true });
-    requestAnimationFrame(fall);
+    addEventListener("resize", onResize);
+    if (reduce) still();
+    else {
+        addEventListener("pointermove", onMove, { passive: true });
+        requestAnimationFrame(fall);
+    }
     return {
-        redraw: makeSprites,
+        redraw: () => {
+            makeSprites();
+            if (reduce) still();
+        },
         destroy() {
             dead = true;
-            removeEventListener("resize", size);
+            removeEventListener("resize", onResize);
             removeEventListener("pointermove", onMove);
         },
     };

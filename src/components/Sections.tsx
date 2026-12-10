@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Github, Instagram, Linkedin, Mail } from "lucide-react";
 import { PROFILE } from "../data/profile";
+import { MarginSketch } from "./InkScenes";
 import { flames, onSchemeChange, readColors, zigzag } from "../ink/core";
 
 /** Redraws a canvas painter on mount, on resize and when the scheme flips. */
@@ -29,13 +30,14 @@ function usePainted(paint: (root: HTMLElement) => void) {
     return ref;
 }
 
-const paintStats = (el: HTMLElement) => el.querySelectorAll("canvas").forEach(zigzag);
-const paintFlames = (el: HTMLElement) => flames(el.querySelector("canvas")!);
+const paintStats = (el: HTMLElement) => el.querySelectorAll<HTMLCanvasElement>(".stat canvas").forEach(zigzag);
+const paintFlames = (el: HTMLElement) => flames(el.querySelector<HTMLCanvasElement>("canvas.bg")!);
 
 export function Stats() {
     const ref = usePainted(paintStats);
     return (
         <section className="band above-ink" aria-label="Numbers" ref={ref}>
+            <MarginSketch side="right" start={1} />
             <div className="wrap stats">
                 {PROFILE.stats.map((s) => (
                     <div className="stat" key={s.label}>
@@ -54,6 +56,7 @@ export function Experience() {
     return (
         <section className="band exp-band above-ink" id="experience" ref={ref}>
             <canvas className="bg" aria-hidden="true" />
+            <MarginSketch side="left" start={2} />
             <h2 className="sr-only-name">Experience</h2>
             <div className="wrap exp">
                 {PROFILE.experience.map((job) => (

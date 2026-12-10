@@ -4,6 +4,7 @@ import { PROJECTS } from "../data/projects";
 import { NameInk } from "../components/NameInk";
 import { WorkMenu } from "../components/WorkMenu";
 import { PageTrack } from "../components/PageTrack";
+import { SeaScene } from "../components/InkScenes";
 import { Contact, Experience, Stats } from "../components/Sections";
 
 const ORDERED = [...PROJECTS.filter((p) => p.featured), ...PROJECTS.filter((p) => !p.featured)];
@@ -13,6 +14,7 @@ export default function Home() {
     return (
         <>
             <header className="band hero above-ink" id="top">
+                <SeaScene />
                 <div className="wrap">
                     <NameInk name={PROFILE.name} />
                     <div className="under">

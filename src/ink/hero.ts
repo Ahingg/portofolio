@@ -189,11 +189,11 @@ export function createNameInk(box: HTMLElement, nc: HTMLCanvasElement, linesFor:
 
         /* Flowers first, so they claim the open space before the strands. */
         const spots: Pt[] = [];
-        for (let i = 0; i < 1500 && spots.length < 3; i++) {
-            const R = fs * (0.18 + rnd() * 0.12),
+        for (let i = 0; i < 2500 && spots.length < 4; i++) {
+            const R = fs * (0.22 + rnd() * 0.14),
                 x = rnd() * W,
                 y = rnd() * H;
-            if (edge(x, y) < R * 1.1 + mg * 0.3 || near(x, y, R * 0.85) || spots.some((s) => Math.hypot(s.x - x, s.y - y) < R * 5)) continue;
+            if (edge(x, y) < R * 1.1 + mg * 0.3 || near(x, y, R * 0.75) || spots.some((s) => Math.hypot(s.x - x, s.y - y) < R * 4)) continue;
             spots.push({ x, y });
             flowerSegs(deco, x, y, R, near, edge, mg);
         }

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import { MarginSketch } from "./InkScenes";
 import type { Project } from "../data/types";
 import {
     C,
@@ -176,6 +177,7 @@ export function WorkMenu({ projects }: { projects: Project[] }) {
     return (
         <>
             <canvas ref={bgRef} className="work-bg" aria-hidden="true" />
+            <MarginSketch side="left" start={0} />
             <div className="menu" ref={listRef}>
                 {projects.map((p) => (
                     <Link key={p.slug} className="item" to={`/projects/${p.slug}`} aria-label={`${p.name}: ${p.tagline}`}>

@@ -250,7 +250,7 @@ export function flowerSegs(
             w = R * (0.36 + rnd() * 0.1);
         const pts = petalPts(cx, cy, a, L, w);
         if (pts.some((p) => !ok(p))) continue;
-        line(pts, 2.3, 0.55);
+        line(pts, 2.8, 0.75);
         if (rnd() < 0.8) line(petalPts(cx, cy, a + (rnd() - 0.5) * 0.08, L * (0.96 + rnd() * 0.06), w * 0.95), 1.6, 0.25);
         const v: Pt[] = [];
         for (let t = 0.1; t <= 0.7; t += 0.1) v.push({ x: cx + Math.cos(a) * L * t, y: cy + Math.sin(a) * L * t });
